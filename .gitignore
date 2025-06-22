@@ -1,0 +1,48 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environment
+venv/
+env/
+.venv/
+ENV/
+
+# Environment variables
+.env
+.env.*
+
+# VS Code settings
+.vscode/
+
+# macOS
+.DS_Store
+
+# Python egg metadata
+*.egg-info/
+*.egg
+
+# PyInstaller
+dist/
+build/
+
+# MyPy
+.mypy_cache/
+
+# Pytest
+.cache/
+
+# Jupyter Notebook
+.ipynb_checkpoints/
+
+# SQLite DB files (optional)
+*.sqlite3
+*.db
+
+# Logs (optional)
+*.log
+
+# Flask-related
+instance/
+*.pid
