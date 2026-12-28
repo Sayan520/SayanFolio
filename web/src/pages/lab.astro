@@ -1,0 +1,81 @@
+---
+import Base from '../layouts/Base.astro';
+import NextLink from '../components/NextLink.astro';
+---
+<Base title="Lab — Sayan Ghosh">
+  <article class="page">
+    <header class="head">
+      <p class="mono kicker" data-scramble-in data-text="01 / LAB">01 / LAB</p>
+      <h1 class="title">Small <em>experiments</em></h1>
+      <p class="lede">A corner for playful things. First up: Snakes &amp; Ladders — you against AutoBot.</p>
+    </header>
+
+    <section class="block game" data-row>
+      <div class="board-wrap">
+        <canvas id="board" role="img" aria-label="Snakes and Ladders board"></canvas>
+      </div>
+
+      <aside class="panel">
+        <p class="mono"><span class="k">Experiment</span>L001 / Snakes &amp; Ladders</p>
+        <p class="mono"><span class="k">Turn</span><b id="turn">You</b></p>
+        <p class="mono msg" id="msg" role="status" aria-live="polite">Click the dice to play</p>
+
+        <button id="dice" class="dice" type="button" aria-label="Roll the dice" data-cursor="Roll">
+          {Array.from({ length: 9 }, () => <i></i>)}
+        </button>
+
+        <button id="reset" class="reset mono" type="button" hidden data-cursor="Again">[ Play again ]</button>
+
+        <ul class="legend mono">
+          <li><span class="tok you"></span> You</li>
+          <li><span class="tok bot"></span> AutoBot</li>
+          <li><span class="sym">═</span> Ladder — climb up</li>
+          <li><span class="sym">∿</span> Snake — slide down</li>
+        </ul>
+        <p class="mono rules">Reach square 100 first.</p>
+      </aside>
+    </section>
+
+    <NextLink href="/contact" label="Contact" hint="Next — let's talk" />
+  </article>
+</Base>
+<script>import '../scripts/lab';</script>
+
+<style>
+  .head { padding: 0 var(--gutter); min-height: 46vh; display: flex; flex-direction: column; justify-content: center; gap: 28px; }
+  .kicker { color: var(--muted); font-weight: 400; }
+  .title { font-weight: 400; font-size: clamp(52px, 10vw, 170px); line-height: .9; letter-spacing: -.03em; }
+  .title em { font-style: italic; }
+  .lede { max-width: 38em; font-size: clamp(18px, 1.6vw, 24px); line-height: 1.35; color: var(--muted); }
+
+  .game { padding-top: 60px; display: grid; grid-template-columns: minmax(0, 620px) 1fr; gap: clamp(28px, 6vw, 100px); align-items: start; }
+  #board { display: block; width: 100%; aspect-ratio: 1; border: 1px solid var(--fg); background: var(--bg); }
+
+  .panel { display: grid; gap: 18px; justify-items: start; padding-top: 4px; }
+  .k { display: inline-block; width: 110px; color: var(--muted); }
+  .msg { color: var(--muted); text-transform: none; font-size: 12px; min-height: 2.6em; max-width: 34ch; line-height: 1.6; }
+
+  .dice {
+    width: 84px; height: 84px; padding: 12px; background: var(--bg); color: var(--fg);
+    border: 1px solid var(--fg); display: grid; grid-template: repeat(3, 1fr) / repeat(3, 1fr);
+    transition: transform .15s, background-color .2s;
+  }
+  .dice:hover:not(:disabled) { transform: translateY(-2px); }
+  .dice:disabled { opacity: .45; }
+  .dice i { width: 12px; height: 12px; border-radius: 50%; place-self: center; background: transparent; transition: background-color .08s; }
+  .dice i.on { background: var(--fg); }
+
+  .reset { background: none; border: 1px solid var(--fg); color: var(--fg); font: inherit; font-family: var(--mono); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; padding: 12px 18px; transition: background-color .2s, color .2s; }
+  .reset:hover { background: var(--fg); color: var(--bg); }
+  .reset[hidden] { display: none; }
+
+  .legend { list-style: none; display: grid; gap: 10px; margin-top: 14px; text-transform: none; font-size: 12px; }
+  .legend li { display: flex; align-items: center; gap: 12px; }
+  .tok { width: 16px; height: 16px; border-radius: 50%; border: 2px solid var(--fg); display: inline-block; }
+  .tok.you { background: var(--fg); }
+  .tok.bot { background: radial-gradient(var(--fg) 28%, var(--bg) 32%); }
+  .sym { width: 16px; text-align: center; font-size: 16px; }
+  .rules { color: var(--muted); text-transform: none; font-size: 12px; }
+
+  @media (max-width: 860px) { .game { grid-template-columns: 1fr; } }
+</style>
