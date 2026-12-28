@@ -1,4 +1,5 @@
 import gsap from 'gsap';
+import { sweep } from './sound';
 
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const GLYPHS = '01<>/\\{}[]()+-=*#%@$&?!._:;';
@@ -70,6 +71,7 @@ const FULL = () => maxDist + 200; // radius that covers the whole screen
 function leave(href: string, cx: number, cy: number) {
   setup();
   readColors();
+  sweep(0.75);
   try {
     sessionStorage.setItem('tx', `${cx},${cy}`);
   } catch {

@@ -1,5 +1,6 @@
 import gsap from 'gsap';
 import { reduced } from './reveal';
+import { blip, chime } from './sound';
 
 // Same board and rules as the original Snakes & Ladders (frontend/scripts/script.js).
 type Obstacle = { type: 'snake' | 'ladder'; start: number; end: number };
@@ -194,6 +195,7 @@ export function initGame() {
     const t = window.setInterval(() => {
       const v = 1 + Math.floor(Math.random() * 6);
       showDice(v);
+      blip(260 + v * 80, 0.025, 'square', 0.7);
       if (count++ >= max) {
         clearInterval(t);
         setMsg(`${active.id} rolled a ${v} — moving…`);
@@ -209,6 +211,7 @@ export function initGame() {
     active.x = p.x;
     active.y = p.y;
     draw();
+    blip(420 + (idx % 10) * 35, 0.04, 'triangle');
 
     if (idx === 99) {
       clearInterval(walkTimer);
@@ -222,6 +225,8 @@ export function initGame() {
         active.target = ob.end;
         const e = squareCenter(ob.end);
         setMsg(ob.type === 'ladder' ? 'Ladder! Climbing…' : 'Snake! Sliding down…');
+        const notes = ob.type === 'ladder' ? [520, 660, 880] : [660, 440, 280];
+        notes.forEach((f, k) => window.setTimeout(() => blip(f, 0.1, 'triangle', 1.3), k * 110));
         gsap.to(active, {
           x: e.x,
           y: e.y,
@@ -258,6 +263,7 @@ export function initGame() {
     turnEl.textContent = active.id;
     setMsg(`${active.id} won the game!`);
     resetBtn.hidden = false;
+    chime();
   }
 
   function reset() {

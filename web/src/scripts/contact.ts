@@ -1,6 +1,7 @@
 import gsap from 'gsap';
 import { scrambleIn, rowsIn } from './reveal';
 import { scramble } from './scramble';
+import { chime } from './sound';
 
 scrambleIn();
 rowsIn();
@@ -65,6 +66,7 @@ form.addEventListener('submit', async (e) => {
     if (res.ok) {
       notify(message || 'Message sent successfully!', true);
       setFace(':D', 4000);
+      chime();
       form.reset();
     } else {
       notify(message || 'Something went wrong. Please try again later.', false);

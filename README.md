@@ -7,7 +7,30 @@ A modern and responsive portfolio website built with HTML, CSS (SCSS), JavaScrip
 
 ---
 
-## 📁 Project Structure
+## ✨ New frontend (`web/`)
+
+The portfolio is being redesigned in [`web/`](web/) with an editorial, ASCII-driven look and scroll/page animations. The original static site in `frontend/` is kept alongside it for now.
+
+**Stack:** [Astro](https://astro.build) · [GSAP](https://gsap.com) (+ ScrollTrigger) · [Lenis](https://lenis.darkroom.engineering) smooth scroll · TypeScript · Canvas 2D · Web Audio
+
+**Pages:** Home (ASCII portrait hero, tools marquee, selected work) · About · Work (+ a case page per project) · Lab (Snakes & Ladders) · Contact
+
+**Highlights:** boot loader and text-scramble headlines, a canvas ASCII portrait that reacts to the cursor, an ASCII fill page transition, pixel-dissolve project previews, light/dark theme, optional UI sound (off by default), and `prefers-reduced-motion` support.
+
+```bash
+cd web
+npm install
+npm run dev        # http://localhost:4321
+npm run build      # static output in web/dist
+```
+
+The contact form posts to the Flask backend below. Point it at your API with `PUBLIC_API_URL` (copy `web/.env.example` to `web/.env`); it defaults to `http://localhost:5000`.
+
+Content lives in `web/src/data/` (`profile.ts`, `projects.ts`). The project summaries there were drafted from screenshots — edit them freely. The ASCII portrait grid (`portrait.json`) was generated offline from the photo.
+
+---
+
+## 📁 Project Structure (original site)
 
 ```
 SayanFolio/
