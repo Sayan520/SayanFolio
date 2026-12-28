@@ -1,8 +1,12 @@
 import gsap from 'gsap';
 import { scramble } from './scramble';
 import { initPortrait } from './ascii-portrait';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import portrait from '../data/portrait.json';
+import { scrambleIn, rowsIn } from './reveal';
+import { initPreview } from './preview';
 
+gsap.registerPlugin(ScrollTrigger);
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const booted = document.documentElement.classList.contains('booted');
 
@@ -45,4 +49,25 @@ function boot() {
   tl.add(() => loader.remove());
 }
 
+/** Endless tools ticker; scrolling speeds it up (and reverses it when scrolling up). */
+function marquee() {
+  const track = document.getElementById('track');
+  if (!track || reduced) return;
+  const tween = gsap.to(track, { xPercent: -50, ease: 'none', duration: 40, repeat: -1 });
+  let settle = 0;
+  ScrollTrigger.create({
+    onUpdate: (self) => {
+      const v = self.getVelocity();
+      const dir = v < 0 ? -1 : 1;
+      gsap.to(tween, { timeScale: dir * (1 + Math.min(Math.abs(v) / 350, 8)), duration: 0.2, overwrite: true });
+      clearTimeout(settle);
+      settle = window.setTimeout(() => gsap.to(tween, { timeScale: 1, duration: 1.2, overwrite: true }), 120);
+    },
+  });
+}
+
 boot();
+scrambleIn();
+rowsIn();
+initPreview();
+marquee();

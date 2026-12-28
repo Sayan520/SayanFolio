@@ -1,5 +1,12 @@
 ---
 import Base from '../layouts/Base.astro';
+import NextLink from '../components/NextLink.astro';
+import ProjectRows from '../components/ProjectRows.astro';
+import HoverPreview from '../components/HoverPreview.astro';
+import { projects } from '../data/projects';
+import { profile } from '../data/profile';
+
+const stack = profile.skills.map((s) => s.name).join(' :: ') + ' :: ';
 ---
 <Base>
   <div id="loader" aria-hidden="true">
@@ -39,6 +46,22 @@ import Base from '../layouts/Base.astro';
       <span>Scroll ↓</span>
     </div>
   </section>
+
+  <section class="marquee" aria-label="Tools and technologies">
+    <div class="track" id="track">
+      <span>{stack}{stack}</span>
+      <span aria-hidden="true">{stack}{stack}</span>
+    </div>
+  </section>
+
+  <section class="block teaser">
+    <h2 class="mono block-title" data-scramble-in data-text="02 / SELECTED WORK">02 / SELECTED WORK</h2>
+    <ProjectRows items={projects.slice(0, 3)} />
+    <p class="mono all"><a href="/work" data-cursor="See all">[ All work → ]</a></p>
+  </section>
+
+  <NextLink href="/contact" label="Let's talk" hint="Have something in mind?" />
+  <HoverPreview />
 </Base>
 <script>import '../scripts/home';</script>
 
@@ -67,6 +90,14 @@ import Base from '../layouts/Base.astro';
   .hero-meta { position: absolute; left: var(--gutter); right: var(--gutter); bottom: 24px; display: flex; justify-content: space-between; color: var(--muted); }
   :global(html.js) .hero [data-scramble] { visibility: hidden; }
   :global(html.js) .hero-fade { visibility: hidden; }
+
+  .marquee { overflow: hidden; padding: 70px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); -webkit-mask-image: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent); mask-image: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent); }
+  .track { display: flex; width: max-content; will-change: transform; }
+  .track span { white-space: pre; font-size: clamp(56px, 9vw, 150px); line-height: 1; letter-spacing: -.02em; font-style: italic; }
+  .teaser { padding-top: 110px; padding-bottom: 90px; }
+  .all { margin-top: 28px; }
+  .all a { border-bottom: 1px solid transparent; transition: border-color .2s; }
+  .all a:hover { border-color: var(--fg); }
 
   @media (max-width: 860px) {
     .hero { grid-template-columns: 1fr; padding-top: 96px; }

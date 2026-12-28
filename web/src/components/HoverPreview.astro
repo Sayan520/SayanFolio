@@ -1,0 +1,8 @@
+<canvas id="preview" width="400" height="226" aria-hidden="true"></canvas>
+<style>
+  #preview {
+    position: fixed; top: 0; left: 0; z-index: 60; width: 400px; height: 226px;
+    pointer-events: none; opacity: 0; visibility: hidden; border: 1px solid var(--fg); background: var(--bg);
+  }
+  @media (pointer: coarse), (max-width: 860px) { #preview { display: none; } }
+</style>

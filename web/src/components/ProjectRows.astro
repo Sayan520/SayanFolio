@@ -1,0 +1,46 @@
+---
+import type { Project } from '../data/projects';
+
+interface Props {
+  items: Project[];
+  /** zero-based offset for the J00x numbering */
+  start?: number;
+}
+const { items, start = 0 } = Astro.props;
+const pad = (n: number) => String(n).padStart(3, '0');
+---
+<ul class="rows index" id="index">
+  {items.map((p, i) => (
+    <li class="row proj" data-row data-img={p.image}>
+      <a class="rl" href={`/work/${p.slug}`} data-cursor="Open case">
+        <span class="mono idx">J{pad(start + i + 1)}</span>
+        <span class="name">{p.title}</span>
+        <span class="mono tags">{p.tags.join(' · ')}</span>
+        <span class="sum">{p.summary}</span>
+        <span class="arrow" aria-hidden="true">→</span>
+        <img class="thumb" src={p.image} alt="" loading="lazy" width="1400" height="790" />
+      </a>
+    </li>
+  ))}
+</ul>
+<style>
+  .proj { display: block; padding: 0; }
+  .rl { display: grid; grid-template-columns: 90px 1.25fr 1fr 1.5fr 40px; gap: 24px; align-items: baseline; padding: 26px 0; transition: opacity .3s; }
+  .name { font-size: clamp(26px, 3vw, 46px); line-height: 1; transition: transform .35s cubic-bezier(.2, .8, .2, 1); }
+  .tags { color: var(--muted); }
+  .sum { font-size: 18px; line-height: 1.3; color: var(--muted); }
+  .arrow { text-align: right; font-size: 24px; opacity: 0; transform: translateX(-8px); transition: opacity .25s, transform .3s; }
+  .row:hover .name { transform: translateX(10px); }
+  .row:hover .arrow { opacity: 1; transform: none; }
+  .thumb { display: none; }
+
+  /* dim the other rows while one is hovered */
+  .index:has(.row:hover) .row:not(:hover) .rl { opacity: .3; }
+
+  @media (pointer: coarse), (max-width: 860px) {
+    .rl { grid-template-columns: 56px 1fr; row-gap: 8px; }
+    .rl > :not(.idx):not(.thumb) { grid-column: 2; }
+    .arrow { display: none; }
+    .thumb { display: block; grid-column: 2; width: 100%; height: auto; margin-top: 10px; border: 1px solid var(--line); }
+  }
+</style>
