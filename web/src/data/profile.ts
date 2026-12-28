@@ -49,4 +49,18 @@ export const profile = {
       org: 'Contai High School, Contai, Purba Midnapore, West Bengal',
     },
   ],
+  // Carried over from the original frontend/contact.html (its phone line was just "+91", so it is omitted).
+  contact: {
+    intro:
+      "I'm available for freelance work. If you have a project you'd like to start, need help with something, or just want to say hello — feel free to get in touch!",
+    address: 'Newtown, Kolkata - 700156',
+    email: 'ghoshsayan5205@gmail.com',
+    languages: 'Bengali, English, Hindi',
+    socials: [
+      { label: 'GitHub', href: 'https://github.com/Sayan520' },
+      { label: 'LinkedIn', href: 'https://linkedin.com/in/sayaan-ghosh' },
+      { label: 'Instagram', href: 'https://www.instagram.com/mr_saayaann' },
+      { label: 'Facebook', href: 'https://www.facebook.com/sayan.ghosh.918108' },
+    ],
+  },
 };

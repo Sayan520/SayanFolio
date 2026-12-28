@@ -1,0 +1,128 @@
+---
+import Base from '../layouts/Base.astro';
+import NextLink from '../components/NextLink.astro';
+import { profile } from '../data/profile';
+
+const { contact } = profile;
+const pad = (n: number) => String(n).padStart(3, '0');
+---
+<Base title="Contact — Sayan Ghosh">
+  <article class="page">
+    <header class="head">
+      <p class="mono kicker" data-scramble-in data-text="01 / CONTACT">01 / CONTACT</p>
+      <div class="headline">
+        <h1 class="title">
+          <span class="line" data-scramble-in data-text="Have something in mind?">Have something in mind?</span>
+          <span class="line it" data-scramble-in data-text="Let's talk.">Let's talk.</span>
+        </h1>
+        <span class="face" id="face" aria-hidden="true">:)</span>
+      </div>
+    </header>
+
+    <section class="block cols">
+      <div class="left">
+        <p class="lead">{contact.intro}</p>
+
+        <dl class="info">
+          <div data-row><dt class="mono">Email</dt><dd><a href={`mailto:${contact.email}`} data-cursor="Write">{contact.email}</a></dd></div>
+          <div data-row><dt class="mono">Address</dt><dd>{contact.address}</dd></div>
+          <div data-row><dt class="mono">Languages</dt><dd>{contact.languages}</dd></div>
+        </dl>
+
+        <h2 class="mono block-title">Elsewhere</h2>
+        <ul class="rows social">
+          {contact.socials.map((s, i) => (
+            <li class="row" data-row>
+              <a class="sl" href={s.href} target="_blank" rel="noopener" data-cursor="Open">
+                <span class="mono idx">L{pad(i + 1)}</span>
+                <span class="name">{s.label}</span>
+                <span class="arrow" aria-hidden="true">↗</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <form id="contactForm" class="form" data-row>
+        <label class="field">
+          <span class="mono">01 / Name</span>
+          <input type="text" name="name" required autocomplete="name" maxlength="100" />
+        </label>
+        <label class="field">
+          <span class="mono">02 / Email</span>
+          <input type="email" name="email" required autocomplete="email" maxlength="100" />
+        </label>
+        <label class="field">
+          <span class="mono">03 / Subject</span>
+          <input type="text" name="subject" required maxlength="255" />
+        </label>
+        <label class="field">
+          <span class="mono">04 / Message</span>
+          <textarea name="message" rows="5" required></textarea>
+        </label>
+        <button type="submit" class="send mono" data-cursor="Send">
+          <span class="lbl">[ Send message → ]</span>
+        </button>
+        <p class="status mono" id="status" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+
+    <NextLink href="/" label="Home" hint="Back to the start" />
+  </article>
+  <div id="toast" class="toast mono" role="status"></div>
+</Base>
+<script>import '../scripts/contact';</script>
+
+<style>
+  .head { padding: 0 var(--gutter); min-height: 52vh; display: flex; flex-direction: column; justify-content: center; gap: 28px; }
+  .kicker { color: var(--muted); font-weight: 400; }
+  .headline { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; }
+  .title { font-weight: 400; font-size: clamp(44px, 8vw, 140px); line-height: .94; letter-spacing: -.03em; }
+  .line { display: block; }
+  .it { font-style: italic; }
+  .face { font-family: var(--mono); font-size: clamp(40px, 7vw, 120px); line-height: 1; letter-spacing: -.1em; white-space: nowrap; transform: rotate(90deg); transform-origin: center; display: inline-block; margin-bottom: .1em; }
+
+  .cols { display: grid; grid-template-columns: 1fr 1.15fr; gap: clamp(32px, 7vw, 120px); align-items: start; padding-top: 70px; }
+  .lead { font-size: clamp(20px, 2vw, 30px); line-height: 1.3; max-width: 26em; }
+  .info { margin: 48px 0 56px; display: grid; }
+  .info > div { display: grid; grid-template-columns: 120px 1fr; gap: 16px; padding: 14px 0; border-top: 1px solid var(--line); align-items: baseline; }
+  .info > div:last-child { border-bottom: 1px solid var(--line); }
+  dt { color: var(--muted); }
+  dd { font-size: 20px; }
+  dd a { border-bottom: 1px solid var(--line); transition: border-color .2s; }
+  dd a:hover { border-color: var(--fg); }
+
+  .social { margin-top: 0; }
+  .social .row { display: block; padding: 0; }
+  .sl { display: grid; grid-template-columns: 90px 1fr 30px; gap: 24px; align-items: baseline; padding: 18px 0; }
+  .name { font-size: clamp(22px, 2.2vw, 32px); line-height: 1; transition: transform .35s cubic-bezier(.2, .8, .2, 1); }
+  .arrow { text-align: right; opacity: 0; transform: translateX(-6px); transition: opacity .2s, transform .3s; }
+  .row:hover .name { transform: translateX(10px); }
+  .row:hover .arrow { opacity: 1; transform: none; }
+
+  .form { display: grid; gap: 34px; }
+  .field { display: grid; gap: 10px; }
+  .field > span { color: var(--muted); }
+  input, textarea {
+    font: inherit; font-size: clamp(22px, 2.2vw, 32px); color: var(--fg); background: transparent;
+    border: 0; border-bottom: 1px solid var(--line); border-radius: 0; padding: 6px 0 12px; outline: none; width: 100%;
+    transition: border-color .25s;
+  }
+  textarea { resize: vertical; min-height: 140px; line-height: 1.25; }
+  input:focus, textarea:focus { border-bottom-color: var(--fg); }
+  .field:focus-within > span { color: var(--fg); }
+  input:-webkit-autofill { -webkit-text-fill-color: var(--fg); transition: background-color 9999s; }
+
+  .send { justify-self: start; background: none; border: 1px solid var(--fg); color: var(--fg); padding: 16px 22px; font: inherit; font-family: var(--mono); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; transition: background-color .2s, color .2s; }
+  .send:hover:not(:disabled) { background: var(--fg); color: var(--bg); }
+  .send:disabled { opacity: .5; }
+  .status { min-height: 1.4em; color: var(--muted); text-transform: none; font-size: 12px; }
+
+  .toast { position: fixed; right: var(--gutter); bottom: var(--gutter); z-index: 120; background: var(--fg); color: var(--bg); padding: 14px 18px; max-width: min(360px, 86vw); opacity: 0; visibility: hidden; text-transform: none; line-height: 1.5; font-size: 12px; }
+
+  @media (max-width: 860px) {
+    .cols { grid-template-columns: 1fr; }
+    .face { display: none; }
+    .info > div { grid-template-columns: 96px 1fr; }
+  }
+</style>
