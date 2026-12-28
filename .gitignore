@@ -46,3 +46,8 @@ build/
 # Flask-related
 instance/
 *.pid
+
+# Node / Astro
+node_modules/
+dist/
+.astro/

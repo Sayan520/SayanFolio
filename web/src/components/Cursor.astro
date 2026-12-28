@@ -1,0 +1,12 @@
+<div id="cursor" aria-hidden="true"><span id="cursor-label" class="mono"></span></div>
+<style>
+  #cursor {
+    position: fixed; top: 0; left: 0; z-index: 100; pointer-events: none;
+    width: 10px; height: 10px; margin: -5px 0 0 -5px; border-radius: 50%;
+    background: var(--fg); mix-blend-mode: difference; opacity: 0;
+    transition: opacity .3s;
+  }
+  #cursor-label { position: absolute; left: 14px; top: 8px; white-space: nowrap; color: var(--bg); background: var(--fg); padding: 2px 6px; opacity: 0; }
+  :global(body.has-cursor) #cursor { opacity: 1; }
+  @media (pointer: coarse) { #cursor { display: none; } }
+</style>
