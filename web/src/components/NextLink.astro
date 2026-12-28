@@ -1,0 +1,14 @@
+---
+const { href, label, hint = 'Next' } = Astro.props;
+---
+<a class="next" href={href} data-cursor="Go">
+  <span class="mono hint">{hint}</span>
+  <span class="big">{label} <b>→</b></span>
+</a>
+<style>
+  .next { display: block; padding: 120px var(--gutter) 90px; border-top: 1px solid var(--line); }
+  .hint { color: var(--muted); display: block; margin-bottom: 16px; }
+  .big { font-size: clamp(48px, 10vw, 160px); line-height: .95; letter-spacing: -.03em; font-style: italic; display: inline-block; transition: transform .5s cubic-bezier(.2, .8, .2, 1); }
+  .big b { font-style: normal; font-weight: 400; display: inline-block; transition: transform .5s cubic-bezier(.2, .8, .2, 1); }
+  .next:hover .big b { transform: translateX(.18em); }
+</style>
