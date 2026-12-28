@@ -30,3 +30,17 @@ a { color: inherit; text-decoration: none; }
 .mono { font-family: var(--mono); font-size: 11px; letter-spacing: .04em; text-transform: uppercase; }
 @media (pointer: fine) { body.has-cursor, body.has-cursor a, body.has-cursor button { cursor: none; } }
 @media (prefers-reduced-motion: reduce) { * { animation-duration: .01ms !important; transition-duration: .01ms !important; } }
+
+/* ---- shared page building blocks ---- */
+.page { padding-top: 110px; }
+.block { padding: 120px var(--gutter) 0; }
+.block-title { margin-bottom: 28px; color: var(--muted); font-weight: 400; }
+.rows { list-style: none; border-bottom: 1px solid var(--line); }
+.row { display: grid; align-items: baseline; gap: 24px; padding: 22px 0; border-top: 1px solid var(--line); transition: background-color .25s; }
+.row:hover { background: color-mix(in srgb, var(--fg) 4%, transparent); }
+.idx { color: var(--muted); transition: color .2s; }
+.row:hover .idx { color: var(--fg); }
+
+/* ---- page transition veil: hides the page until the ASCII dissolve starts ---- */
+html.tx-in::after { content: ''; position: fixed; inset: 0; background: var(--bg); z-index: 299; animation: tx-failsafe 0s 2.5s forwards; }
+@keyframes tx-failsafe { to { opacity: 0; visibility: hidden; } }

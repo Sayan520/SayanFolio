@@ -88,10 +88,8 @@ const pad = (n: number) => String(n).padStart(3, '0');
 <script>import '../scripts/about';</script>
 
 <style>
-  .page { padding-top: 110px; }
-  .intro, .block { padding: 0 var(--gutter); }
-  .intro { min-height: 78vh; display: flex; flex-direction: column; justify-content: center; gap: 36px; padding-bottom: 60px; }
-  .kicker, .block-title { color: var(--muted); font-weight: 400; }
+  .intro { padding: 0 var(--gutter) 60px; min-height: 78vh; display: flex; flex-direction: column; justify-content: center; gap: 36px; }
+  .kicker { color: var(--muted); font-weight: 400; }
   .statement { font-size: clamp(26px, 3.5vw, 54px); line-height: 1.18; letter-spacing: -.01em; max-width: 26em; }
   .statement :global(.w) { display: inline-block; }
   .link { border-bottom: 1px solid transparent; transition: border-color .2s; }
@@ -102,14 +100,6 @@ const pad = (n: number) => String(n).padStart(3, '0');
   .stat + .stat { padding-left: 24px; border-left: 1px solid var(--line); }
   .num { font-size: clamp(48px, 7vw, 112px); line-height: .9; letter-spacing: -.03em; }
   .label { color: var(--muted); }
-
-  .block { padding-top: 120px; }
-  .block-title { margin-bottom: 28px; }
-  .rows { list-style: none; border-bottom: 1px solid var(--line); }
-  .row { display: grid; align-items: baseline; gap: 24px; padding: 22px 0; border-top: 1px solid var(--line); transition: background-color .25s; }
-  .row:hover { background: color-mix(in srgb, var(--fg) 4%, transparent); }
-  .idx { color: var(--muted); transition: color .2s; }
-  .row:hover .idx { color: var(--fg); }
 
   .skill { grid-template-columns: 90px 1fr minmax(160px, 320px) 60px; }
   .skill .name { font-size: clamp(24px, 2.6vw, 40px); line-height: 1; transition: transform .35s cubic-bezier(.2, .8, .2, 1); }

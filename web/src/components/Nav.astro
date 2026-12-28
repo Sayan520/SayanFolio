@@ -6,14 +6,15 @@ const links = [
   { href: '/lab', label: 'Lab' },
 ];
 const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+const isActive = (href: string) => path === href || (href !== '/' && path.startsWith(href + '/'));
 ---
 <header class="nav mono">
   {links.map((l) => (
-    <a href={l.href} class={path === l.href ? 'active' : ''}>{l.label}</a>
+    <a href={l.href} class={isActive(l.href) ? 'active' : ''}>{l.label}</a>
   ))}
   <button id="sound-toggle" type="button" aria-pressed="false">Sound: Off</button>
   <button id="theme-toggle" type="button">Theme</button>
-  <a href="/contact" class={path === '/contact' ? 'active' : ''}>Contact</a>
+  <a href="/contact" class={isActive('/contact') ? 'active' : ''}>Contact</a>
 </header>
 <style>
   .nav {

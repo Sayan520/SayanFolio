@@ -18,6 +18,7 @@ const { title = 'Sayan Ghosh — Software Developer' } = Astro.props;
       try {
         var t = localStorage.getItem('theme'); if (t) d.dataset.theme = t;
         if (sessionStorage.getItem('booted')) d.classList.add('booted');
+        if (sessionStorage.getItem('tx')) { d.classList.add('tx-in'); d.dataset.tx = '1'; }
       } catch (e) {}
     </script>
   </head>

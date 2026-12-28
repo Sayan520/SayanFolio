@@ -1,0 +1,68 @@
+---
+import Base from '../../layouts/Base.astro';
+import NextLink from '../../components/NextLink.astro';
+import { projects } from '../../data/projects';
+
+export function getStaticPaths() {
+  return projects.map((p, i) => ({
+    params: { slug: p.slug },
+    props: { p, i, next: projects[(i + 1) % projects.length] },
+  }));
+}
+
+const { p, i, next } = Astro.props;
+const pad = (n: number) => String(n).padStart(3, '0');
+---
+<Base title={`${p.title} — Sayan Ghosh`}>
+  <article class="page">
+    <header class="head">
+      <p class="mono kicker" data-scramble-in data-text={`J${pad(i + 1)} / PROJECT`}>J{pad(i + 1)} / PROJECT</p>
+      <h1 class="title" data-scramble-in data-text={p.title}>{p.title}</h1>
+      <ul class="tags mono">
+        {p.tags.map((t) => <li>{t}</li>)}
+      </ul>
+    </header>
+
+    <figure class="shot" data-shot>
+      <img src={p.image} alt={`${p.title} screenshot`} width="1400" height="790" />
+    </figure>
+
+    <section class="detail">
+      <div>
+        <h2 class="mono block-title">Overview</h2>
+        <p class="lead">{p.overview}</p>
+      </div>
+      <div>
+        <h2 class="mono block-title">Links</h2>
+        <p class="mono links">
+          <a href={p.github} target="_blank" rel="noopener" data-cursor="GitHub">[ Source code ↗ ]</a>
+          {p.live && <a href={p.live} target="_blank" rel="noopener" data-cursor="Live demo">[ Live demo ↗ ]</a>}
+        </p>
+        <p class="mono back"><a href="/work">← All work</a></p>
+      </div>
+    </section>
+
+    <NextLink href={`/work/${next.slug}`} label={next.title} hint="Next case" />
+  </article>
+</Base>
+<script>import '../../scripts/case';</script>
+
+<style>
+  .head { padding: 0 var(--gutter); min-height: 46vh; display: flex; flex-direction: column; justify-content: center; gap: 26px; }
+  .kicker { color: var(--muted); font-weight: 400; }
+  .title { font-weight: 400; font-size: clamp(44px, 8.5vw, 150px); line-height: .92; letter-spacing: -.03em; }
+  .tags { list-style: none; display: flex; flex-wrap: wrap; gap: 10px; }
+  .tags li { border: 1px solid var(--line); padding: 6px 10px; }
+
+  .shot { margin: 30px var(--gutter) 0; border: 1px solid var(--line); overflow: hidden; background: var(--bg); }
+  .shot img { display: block; width: 100%; height: auto; }
+
+  .detail { display: grid; grid-template-columns: 2fr 1fr; gap: clamp(24px, 6vw, 120px); padding: 100px var(--gutter) 0; }
+  .lead { font-size: clamp(22px, 2.4vw, 36px); line-height: 1.25; max-width: 28em; }
+  .links { display: grid; gap: 14px; justify-items: start; }
+  .links a, .back a { border-bottom: 1px solid transparent; transition: border-color .2s; }
+  .links a:hover, .back a:hover { border-color: var(--fg); }
+  .back { margin-top: 36px; color: var(--muted); }
+
+  @media (max-width: 760px) { .detail { grid-template-columns: 1fr; } }
+</style>
