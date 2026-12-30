@@ -1,0 +1,50 @@
+---
+const links = [
+  { href: '/about', label: 'About' },
+  { href: '/work', label: 'Work' },
+  { href: '/lab', label: 'Lab' },
+];
+const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+const isActive = (href: string) => path === href || (href !== '/' && path.startsWith(href + '/'));
+---
+<header class="nav mono" id="nav">
+  <a href="/" class:list={['brand', { active: isActive('/') }]}>Sayan Ghosh</a>
+  <button id="menu-toggle" class="menu" type="button" aria-expanded="false" aria-controls="nav-links">Menu</button>
+  <nav id="nav-links" class="links" aria-label="Main">
+    {links.map((l) => (
+      <a href={l.href} class={isActive(l.href) ? 'active' : ''}>{l.label}</a>
+    ))}
+    <button id="sound-toggle" type="button" aria-pressed="false">Sound: Off</button>
+    <button id="theme-toggle" type="button">Theme</button>
+    <a href="/contact" class={isActive('/contact') ? 'active' : ''}>Contact</a>
+  </nav>
+</header>
+<style>
+  .nav {
+    position: fixed; inset: 0 0 auto 0; z-index: 50;
+    display: grid; grid-template-columns: 1.4fr 5fr;
+    align-items: center; padding: 14px var(--gutter);
+    border-bottom: 1px solid var(--line);
+    background: color-mix(in srgb, var(--bg) 85%, transparent);
+    backdrop-filter: blur(6px);
+  }
+  .nav a, .nav button { background: none; border: 0; color: inherit; font: inherit; text-align: left; padding: 0; }
+  .menu { display: none; }
+  /* desktop: five equal columns after the brand, last link right-aligned */
+  .links { display: grid; grid-template-columns: repeat(5, 1fr) auto; align-items: center; }
+  .links > :last-child { text-align: right; }
+  .active { outline: 1px solid var(--fg); outline-offset: 4px; width: max-content; }
+
+  @media (max-width: 720px) {
+    .nav { display: flex; justify-content: space-between; }
+    .menu { display: block; }
+    .links {
+      display: none; position: absolute; top: 100%; left: 0; right: 0;
+      grid-template-columns: 1fr; gap: 22px; padding: 28px var(--gutter) 32px;
+      background: var(--bg); border-bottom: 1px solid var(--line);
+    }
+    .nav.open .links { display: grid; }
+    .links > :last-child { text-align: left; }
+    .links a, .links button { font-size: 14px; }
+  }
+</style>

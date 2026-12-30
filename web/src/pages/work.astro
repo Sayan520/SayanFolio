@@ -1,0 +1,36 @@
+---
+import Base from '../layouts/Base.astro';
+import NextLink from '../components/NextLink.astro';
+import ProjectRows from '../components/ProjectRows.astro';
+import HoverPreview from '../components/HoverPreview.astro';
+import { projects } from '../data/projects';
+---
+<Base title="Work — Sayan Ghosh">
+  <article class="page">
+    <header class="head">
+      <p class="mono kicker" data-scramble-in data-text="01 / WORK">01 / WORK</p>
+      <h1 class="title">Selected <em>work</em></h1>
+      <p class="lede">
+        Here are some of the projects I've worked on. Feel free to explore the
+        source code and contribute if you find them interesting.
+      </p>
+    </header>
+
+    <section class="block list">
+      <ProjectRows items={projects} />
+    </section>
+
+    <NextLink href="/lab" label="Lab" hint="Next — small experiments" />
+  </article>
+  <HoverPreview />
+</Base>
+<script>import '../scripts/work';</script>
+
+<style>
+  .head { padding: 0 var(--gutter); min-height: 52vh; display: flex; flex-direction: column; justify-content: center; gap: 28px; }
+  .kicker { color: var(--muted); font-weight: 400; }
+  .title { font-weight: 400; font-size: clamp(56px, 11vw, 190px); line-height: .9; letter-spacing: -.03em; }
+  .title em { font-style: italic; }
+  .lede { max-width: 38em; font-size: clamp(18px, 1.6vw, 24px); line-height: 1.35; color: var(--muted); }
+  .list { padding-top: 60px; }
+</style>

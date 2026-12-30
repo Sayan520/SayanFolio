@@ -1,0 +1,107 @@
+---
+import Base from '../layouts/Base.astro';
+import NextLink from '../components/NextLink.astro';
+import ProjectRows from '../components/ProjectRows.astro';
+import HoverPreview from '../components/HoverPreview.astro';
+import { projects } from '../data/projects';
+import { profile } from '../data/profile';
+
+const stack = profile.skills.map((s) => s.name).join(' :: ') + ' :: ';
+---
+<Base>
+  <div id="loader" aria-hidden="true">
+    <div class="boot mono">
+      <p class="boot-line">--INITIALIZING…</p>
+      <p class="boot-line">&nbsp;&nbsp;|-- ENVIRONMENT: PYTHON / FLASK / SQL</p>
+      <p class="boot-line">&nbsp;&nbsp;|-- PIPELINES: ADF · IICS · POWER BI</p>
+      <p class="boot-line">&nbsp;&nbsp;|-- LOADING PORTRAIT</p>
+      <p class="boot-line">--STATUS: READY TO EXPLORE</p>
+      <div class="boot-bar"><i></i></div>
+    </div>
+  </div>
+
+  <section class="hero">
+    <div class="hero-text">
+      <p class="mono kicker" data-scramble data-text="PORTFOLIO — 2026">PORTFOLIO — 2026</p>
+      <h1>
+        <span class="line" data-scramble data-text="Hi, I'm Sayan Ghosh —">Hi, I'm Sayan Ghosh —</span>
+        <span class="line it" data-scramble data-text="I build backends">I build backends</span>
+        <span class="line it" data-scramble data-text="& make data legible.">&amp; make data legible.</span>
+      </h1>
+      <p class="mono blurb hero-fade">
+        9+ months shipping Python, Flask &amp; SQL services, data pipelines
+        (ADF · IICS) and Power BI dashboards. Based in Kolkata.
+      </p>
+      <p class="mono cta hero-fade">
+        <a href="/work" data-cursor="Open work">[ View work → ]</a>
+        <a href="/contact" data-cursor="Say hi">[ Get in touch ]</a>
+      </p>
+    </div>
+    <div class="hero-art hero-fade" data-cursor="Move to disturb">
+      <canvas id="portrait" aria-label="ASCII portrait of Sayan Ghosh" role="img"></canvas>
+    </div>
+    <div class="hero-meta mono hero-fade">
+      <span>Kolkata, IN</span>
+      <span>Available for freelance</span>
+      <span>Scroll ↓</span>
+    </div>
+  </section>
+
+  <section class="marquee" aria-label="Tools and technologies">
+    <div class="track" id="track">
+      <span>{stack}{stack}</span>
+      <span aria-hidden="true">{stack}{stack}</span>
+    </div>
+  </section>
+
+  <section class="block teaser">
+    <h2 class="mono block-title" data-scramble-in data-text="02 / SELECTED WORK">02 / SELECTED WORK</h2>
+    <ProjectRows items={projects.slice(0, 3)} />
+    <p class="mono all"><a href="/work" data-cursor="See all">[ All work → ]</a></p>
+  </section>
+
+  <NextLink href="/contact" label="Let's talk" hint="Have something in mind?" />
+  <HoverPreview />
+</Base>
+<script>import '../scripts/home';</script>
+
+<style>
+  #loader { position: fixed; inset: 0; z-index: 90; background: var(--bg); display: grid; place-items: center; }
+  :global(html.booted) #loader { display: none; }
+  .boot { width: min(420px, 86vw); line-height: 1.9; }
+  .boot-line { visibility: hidden; }
+  .boot-bar { height: 2px; background: var(--line); margin-top: 18px; }
+  .boot-bar i { display: block; height: 100%; background: var(--fg); transform: scaleX(0); transform-origin: left; }
+
+  .hero {
+    min-height: 100vh; padding: 110px var(--gutter) 70px;
+    display: grid; grid-template-columns: 1.05fr 1fr; gap: clamp(16px, 4vw, 64px); align-items: center;
+    position: relative;
+  }
+  .kicker { margin-bottom: 28px; color: var(--muted); }
+  h1 { font-weight: 400; font-size: clamp(36px, 5.6vw, 92px); line-height: 1; letter-spacing: -.02em; }
+  .line { display: block; white-space: nowrap; }
+  .it { font-style: italic; }
+  .blurb { margin-top: 36px; max-width: 46ch; line-height: 1.8; text-transform: none; font-size: 12px; color: var(--muted); }
+  .cta { margin-top: 28px; display: flex; gap: 24px; flex-wrap: wrap; }
+  .cta a { border-bottom: 1px solid transparent; transition: border-color .2s; }
+  .cta a:hover { border-color: var(--fg); }
+  .hero-art canvas { display: block; width: 100%; }
+  .hero-meta { position: absolute; left: var(--gutter); right: var(--gutter); bottom: 24px; display: flex; justify-content: space-between; color: var(--muted); }
+  :global(html.js) .hero [data-scramble] { visibility: hidden; }
+  :global(html.js) .hero-fade { visibility: hidden; }
+
+  .marquee { overflow: hidden; padding: 70px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); -webkit-mask-image: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent); mask-image: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent); }
+  .track { display: flex; width: max-content; will-change: transform; }
+  .track span { white-space: pre; font-size: clamp(56px, 9vw, 150px); line-height: 1; letter-spacing: -.02em; font-style: italic; }
+  .teaser { padding-top: 110px; padding-bottom: 90px; }
+  .all { margin-top: 28px; }
+  .all a { border-bottom: 1px solid transparent; transition: border-color .2s; }
+  .all a:hover { border-color: var(--fg); }
+
+  @media (max-width: 860px) {
+    .hero { grid-template-columns: 1fr; padding-top: 96px; }
+    .hero-art { order: -1; max-width: 520px; margin: 0 auto; width: 100%; }
+    .line { white-space: normal; }
+  }
+</style>
