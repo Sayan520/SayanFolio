@@ -1,15 +1,19 @@
 
 # 💼 SayanFolio
 
-![Sayan's Portfolio Screenshot](SayanFolio.jpg)
+**🔗 Live site: [sayan-folio.vercel.app](https://sayan-folio.vercel.app/)**
 
-A modern and responsive portfolio website built with HTML, CSS (SCSS), JavaScript, and Python Flask along with SQL Server. SayanFolio showcases projects, experience, and allows users to contact via a functional backend API that stores messages in a database.
+![Sayan's Portfolio Screenshot](SayanFoliov1.jpg)
+
+A modern portfolio built with Astro, GSAP and Canvas ASCII animation (see below), with a Python Flask + SQL Server backend for the contact form. SayanFolio showcases projects, experience, and a small playable lab.
+
+> **Status:** the new frontend is deployed on Vercel. The contact form needs the backend to be hosted before it works in production (see [TODO.md](TODO.md)).
 
 ---
 
 ## ✨ New frontend (`web/`)
 
-The portfolio is being redesigned in [`web/`](web/) with an editorial, ASCII-driven look and scroll/page animations. The original static site in `frontend/` is kept alongside it for now.
+The portfolio has been redesigned in [`web/`](web/) with an editorial, ASCII-driven look and scroll/page animations, and is deployed on Vercel (project Root Directory: `web`). The original static site in `frontend/` is kept alongside it for now, and the original screenshot is still in `SayanFolio.jpg`.
 
 **Stack:** [Astro](https://astro.build) · [GSAP](https://gsap.com) (+ ScrollTrigger) · [Lenis](https://lenis.darkroom.engineering) smooth scroll · TypeScript · Canvas 2D · Web Audio
 
@@ -23,6 +27,8 @@ npm install
 npm run dev        # http://localhost:4321
 npm run build      # static output in web/dist
 ```
+
+**Deploying:** import the repo on Vercel and set the Root Directory to `web` (Astro preset, default build `npm run build` and output `dist`). Do not import `backend/` as it is today, because it needs a local SQL Server.
 
 The contact form posts to the Flask backend below. Point it at your API with `PUBLIC_API_URL` (copy `web/.env.example` to `web/.env`); it defaults to `http://localhost:5000`.
 

@@ -2,7 +2,7 @@
 
 ## Backend: make it deployable (deferred)
 
-The new site is live on Vercel (project root `web`), but the contact form does not work in production yet because the Flask backend only runs locally.
+The new site is live at https://sayan-folio.vercel.app/ (Vercel, project root `web`), but the contact form does not work in production yet because the Flask backend only runs locally.
 
 **Problems in `backend/app.py`**
 - SQL Server with `Trusted_Connection=yes` (Windows login), which no cloud host can use.
