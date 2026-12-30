@@ -2,6 +2,7 @@ import Lenis from 'lenis';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import './transition';
+import './cursor';
 import { blip, isSoundOn, setSound } from './sound';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -13,21 +14,6 @@ if (!reduced) {
   lenis.on('scroll', ScrollTrigger.update);
   gsap.ticker.add((t) => lenis.raf(t * 1000));
   gsap.ticker.lagSmoothing(0);
-}
-
-// Custom cursor
-const cursor = document.getElementById('cursor');
-if (cursor && matchMedia('(pointer: fine)').matches) {
-  document.body.classList.add('has-cursor');
-  const x = gsap.quickTo(cursor, 'x', { duration: 0.25, ease: 'power3' });
-  const y = gsap.quickTo(cursor, 'y', { duration: 0.25, ease: 'power3' });
-  addEventListener('mousemove', (e) => { x(e.clientX); y(e.clientY); });
-  const label = document.getElementById('cursor-label')!;
-  document.addEventListener('mouseover', (e) => {
-    const t = (e.target as HTMLElement).closest<HTMLElement>('[data-cursor]');
-    label.textContent = t?.dataset.cursor ?? '';
-    label.style.opacity = t ? '1' : '0';
-  });
 }
 
 // Theme toggle (persisted)

@@ -1,12 +1,27 @@
+<div id="cursor-ring" aria-hidden="true"></div>
 <div id="cursor" aria-hidden="true"><span id="cursor-label" class="mono"></span></div>
 <style>
-  #cursor {
-    position: fixed; top: 0; left: 0; z-index: 100; pointer-events: none;
-    width: 10px; height: 10px; margin: -5px 0 0 -5px; border-radius: 50%;
-    background: var(--fg); mix-blend-mode: difference; opacity: 0;
-    transition: opacity .3s;
+  #cursor, #cursor-ring {
+    position: fixed; top: 0; left: 0; pointer-events: none; opacity: 0;
+    border-radius: 50%; transition: opacity .3s;
   }
-  #cursor-label { position: absolute; left: 14px; top: 8px; white-space: nowrap; color: var(--bg); background: var(--fg); padding: 2px 6px; opacity: 0; }
-  :global(body.has-cursor) #cursor { opacity: 1; }
-  @media (pointer: coarse) { #cursor { display: none; } }
+  /* dot: solid accent with a soft glow (visible on light and dark) */
+  #cursor {
+    z-index: 100; width: 12px; height: 12px; margin: -6px 0 0 -6px;
+    background: var(--accent);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 28%, transparent),
+                0 0 16px 3px color-mix(in srgb, var(--accent) 55%, transparent);
+  }
+  /* ring: follows with a lag */
+  #cursor-ring {
+    z-index: 99; width: 40px; height: 40px; margin: -20px 0 0 -20px;
+    border: 1.5px solid var(--accent);
+    background: color-mix(in srgb, var(--accent) 6%, transparent);
+  }
+  #cursor-label {
+    position: absolute; left: 18px; top: 12px; white-space: nowrap; opacity: 0;
+    color: #fff; background: var(--accent); padding: 3px 8px; border-radius: 2px;
+  }
+  :global(body.cursor-live) #cursor, :global(body.cursor-live) #cursor-ring { opacity: 1; }
+  @media (pointer: coarse) { #cursor, #cursor-ring { display: none; } }
 </style>

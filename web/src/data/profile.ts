@@ -3,7 +3,7 @@ export const profile = {
   name: 'Sayan Ghosh',
   cv: 'https://drive.google.com/file/d/1-3yFMiqhVGIGXyzUb_UCXPsZheVZR7HQ/view?usp=sharing',
   statement:
-    "I'm Sayan Ghosh from Contai, East Midnapore, West Bengal. I completed my Master's degree in Computer Science in 2024 from Vidyasagar University. I have 9+ months of experience as a Software Developer, working across frontend, backend, and cloud-based solutions.",
+    "I'm Sayan Ghosh from Kolkata. I completed my Master's degree in Computer Science in 2024 from Vidyasagar University. I have more than 2 years of experience as a AI Engineer, backend, and cloud-based solutions.",
   stats: [
     { value: 3, suffix: '+', label: 'Projects completed' },
     { value: 1, suffix: '+', label: 'Years of experience' },
