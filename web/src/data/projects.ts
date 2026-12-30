@@ -62,6 +62,7 @@ export const projects: Project[] = [
     overview:
       'An editorial, ASCII-driven portfolio built with Astro, GSAP and Canvas, with a cursor-reactive ASCII portrait, page transitions, light/dark theme, optional UI sound and a Snakes & Ladders game. The contact form talks to a Flask API.',
     github: 'https://github.com/Sayan520/SayanFolio',
+    live: 'https://sayan-folio.vercel.app/',
     image: '/projects/sayanfolio.webp',
   },
 ];
