@@ -57,10 +57,10 @@ export const projects: Project[] = [
   {
     slug: 'sayanfolio',
     title: 'SayanFolio',
-    tags: ['Portfolio', 'Flask', 'SQL Server'],
-    summary: 'My personal portfolio — the site you are looking at, and its first version.',
+    tags: ['Portfolio', 'Astro', 'Flask'],
+    summary: 'My personal portfolio — the site you are looking at.',
     overview:
-      'The original version of this portfolio: a responsive static site (HTML, SCSS, JavaScript) with a light/dark theme, a Snakes & Ladders game, and a Flask API that stores contact-form messages in SQL Server. This redesign rebuilds the frontend with Astro and GSAP.',
+      'An editorial, ASCII-driven portfolio built with Astro, GSAP and Canvas, with a cursor-reactive ASCII portrait, page transitions, light/dark theme, optional UI sound and a Snakes & Ladders game. The contact form talks to a Flask API.',
     github: 'https://github.com/Sayan520/SayanFolio',
     image: '/projects/sayanfolio.webp',
   },

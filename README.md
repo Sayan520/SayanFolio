@@ -3,7 +3,7 @@
 
 **🔗 Live site: [sayan-folio.vercel.app](https://sayan-folio.vercel.app/)**
 
-![Sayan's Portfolio Screenshot](SayanFoliov1.jpg)
+![Sayan's Portfolio Screenshot](SayanFoliov2.jpg)
 
 A modern portfolio built with Astro, GSAP and Canvas ASCII animation (see below), with a Python Flask + SQL Server backend for the contact form. SayanFolio showcases projects, experience, and a small playable lab.
 
@@ -65,7 +65,7 @@ SayanFolio/
 │
 ├── TODO.md                # Deferred work (backend deployment, content checks)
 ├── SayanFolio.jpg         # Original site screenshot
-├── SayanFoliov1.jpg       # New site screenshot
+├── SayanFoliov2.jpg       # New site screenshot
 ├── .gitignore
 └── README.md              # Project description
 ```
