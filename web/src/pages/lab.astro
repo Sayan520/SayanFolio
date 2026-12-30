@@ -6,17 +6,17 @@ import NextLink from '../components/NextLink.astro';
   <article class="page">
     <header class="head">
       <p class="mono kicker" data-scramble-in data-text="01 / LAB">01 / LAB</p>
-      <h1 class="title">Small <em>experiments</em></h1>
-      <p class="lede">A corner for playful things. First up: Snakes &amp; Ladders — you against AutoBot.</p>
+      <h1 class="title">Curious <em>Machines</em></h1>
+      <p class="lede">Playful gadgets and games I build for fun. Machine M001: Snakes &amp; Ladders — you against AutoBot. Tap a ladder or a snake to wake it up.</p>
     </header>
 
     <section class="block game" data-row>
       <div class="board-wrap">
-        <canvas id="board" role="img" aria-label="Snakes and Ladders board"></canvas>
+        <canvas id="board" role="img" aria-label="Snakes and Ladders board" data-cursor="Tap a ladder"></canvas>
       </div>
 
       <aside class="panel">
-        <p class="mono"><span class="k">Experiment</span>L001 / Snakes &amp; Ladders</p>
+        <p class="mono"><span class="k">Machine</span>M001 / Snakes &amp; Ladders</p>
         <p class="mono"><span class="k">Turn</span><b id="turn">You</b></p>
         <p class="mono msg" id="msg" role="status" aria-live="polite">Click the dice to play</p>
 
@@ -36,6 +36,20 @@ import NextLink from '../components/NextLink.astro';
       </aside>
     </section>
 
+    <div id="win" class="win" role="dialog" aria-modal="true" aria-labelledby="win-title" hidden>
+      <canvas id="confetti" aria-hidden="true"></canvas>
+      <div class="win-card">
+        <p id="win-kicker" class="mono win-kicker">🎉 VICTORY 🎊</p>
+        <h2 id="win-title" class="win-title">You won!</h2>
+        <p id="win-sub" class="win-sub"></p>
+        <p class="win-emoji" aria-hidden="true"><span>🎉</span><span>🏆</span><span>🎊</span></p>
+        <div class="win-actions">
+          <button id="win-again" class="reset mono" type="button">[ Play again ]</button>
+          <button id="win-close" class="reset mono" type="button">[ Close ]</button>
+        </div>
+      </div>
+    </div>
+
     <NextLink href="/contact" label="Contact" hint="Next — let's talk" />
   </article>
 </Base>
@@ -53,14 +67,18 @@ import NextLink from '../components/NextLink.astro';
 
   .panel { display: grid; gap: 18px; justify-items: start; padding-top: 4px; }
   .k { display: inline-block; width: 110px; color: var(--muted); }
+  #turn { display: inline-block; }
   .msg { color: var(--muted); text-transform: none; font-size: 12px; min-height: 2.6em; max-width: 34ch; line-height: 1.6; }
 
   .dice {
     width: 84px; height: 84px; padding: 12px; background: var(--bg); color: var(--fg);
     border: 1px solid var(--fg); display: grid; grid-template: repeat(3, 1fr) / repeat(3, 1fr);
-    transition: transform .15s, background-color .2s;
+    transition: background-color .2s, box-shadow .2s;
+    will-change: transform;
   }
-  .dice:hover:not(:disabled) { transform: translateY(-2px); }
+  .dice:hover:not(:disabled) { background: color-mix(in srgb, var(--fg) 7%, var(--bg)); }
+  .dice.ready { animation: dice-ready 1.6s ease-in-out infinite; }
+  @keyframes dice-ready { 0%, 100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 0%, transparent); } 50% { box-shadow: 0 0 0 8px color-mix(in srgb, var(--accent) 35%, transparent); } }
   .dice:disabled { opacity: .45; }
   .dice i { width: 12px; height: 12px; border-radius: 50%; place-self: center; background: transparent; transition: background-color .08s; }
   .dice i.on { background: var(--fg); }
@@ -77,5 +95,17 @@ import NextLink from '../components/NextLink.astro';
   .sym { width: 16px; text-align: center; font-size: 16px; }
   .rules { color: var(--muted); text-transform: none; font-size: 12px; }
 
+  .win { position: fixed; inset: 0; z-index: 80; display: grid; place-items: center; padding: 24px; text-align: center; background: color-mix(in srgb, var(--bg) 96%, transparent); backdrop-filter: blur(7px); -webkit-backdrop-filter: blur(7px); }
+  .win[hidden] { display: none; }
+  #confetti { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+  .win-card { position: relative; display: grid; gap: 20px; justify-items: center; }
+  .win-kicker { color: var(--muted); letter-spacing: .14em; }
+  .win-title { font-weight: 400; font-style: italic; font-size: clamp(64px, 15vw, 220px); line-height: .9; letter-spacing: -.03em; }
+  .win-sub { max-width: 34em; font-size: clamp(16px, 1.6vw, 22px); line-height: 1.4; color: var(--muted); }
+  .win-emoji { display: flex; gap: 18px; font-size: clamp(40px, 6vw, 72px); line-height: 1; }
+  .win-emoji span { display: inline-block; }
+  .win-actions { display: flex; gap: 14px; flex-wrap: wrap; justify-content: center; margin-top: 8px; }
+
+  @media (prefers-reduced-motion: reduce) { .dice.ready { animation: none; } }
   @media (max-width: 860px) { .game { grid-template-columns: 1fr; } }
 </style>

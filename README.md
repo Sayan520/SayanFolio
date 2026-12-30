@@ -17,9 +17,22 @@ The portfolio has been redesigned in [`web/`](web/) with an editorial, ASCII-dri
 
 **Stack:** [Astro](https://astro.build) · [GSAP](https://gsap.com) (+ ScrollTrigger) · [Lenis](https://lenis.darkroom.engineering) smooth scroll · TypeScript · Canvas 2D · Web Audio
 
-**Pages:** Home (ASCII portrait hero, tools marquee, selected work) · About · Work (+ a case page per project) · Lab (Snakes & Ladders) · Contact
+**Pages:** Home (ASCII portrait hero, tools marquee, selected work) · About · Work (+ a case page per project) · Lab — *Curious Machines* (Snakes & Ladders) · Contact
 
 **Highlights:** boot loader and text-scramble headlines, a canvas ASCII portrait that reacts to the cursor, an ASCII fill page transition, pixel-dissolve project previews, light/dark theme, optional UI sound (off by default), and `prefers-reduced-motion` support.
+
+### 🎲 Lab — *Curious Machines*
+
+A small playground page. Machine **M001** is a Snakes & Ladders game (you vs AutoBot) with lots of motion:
+
+- **Dice tumble:** the dice spins, bounces and pops on every roll, and pulses when it is your turn.
+- **Hopping tokens:** tokens hop square by square with a shadow, and a ripple where they land.
+- **Ladders and snakes:** a token climbs a ladder rung by rung with a sparkle trail, and slides down a snake along its curve with a glowing path and a board "bite" shake.
+- **Tap to wake:** click any ladder or snake on the board to light it up with a glow and sparkles.
+- **Full-screen victory:** whoever wins (you or AutoBot), a full-screen 🎉🎊 overlay appears with a confetti show from the corners and centre, then confetti rain. Use **Play again** or **Close**, or press Esc.
+- All of it respects `prefers-reduced-motion` (animations are skipped, the win screen is shown without confetti), and sounds play only if you switch sound on.
+
+Code: `web/src/scripts/lab-game.ts` (game and effects), `web/src/scripts/lab-win.ts` (victory overlay and confetti), `web/src/pages/lab.astro`.
 
 ```bash
 cd web
