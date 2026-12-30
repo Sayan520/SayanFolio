@@ -36,16 +36,23 @@ Content lives in `web/src/data/` (`profile.ts`, `projects.ts`). The project summ
 
 ---
 
-## 📁 Project Structure (original site)
+## 📁 Project Structure
 
 ```
 SayanFolio/
+├── web/                   # NEW Astro site (deployed on Vercel)
+│   ├── src/pages/         # Home, About, Work (+ case pages), Lab, Contact
+│   ├── src/components/    # Nav, Cursor, project rows, hover preview
+│   ├── src/scripts/       # GSAP/Lenis, ASCII portrait, transition, sound, game
+│   ├── src/data/          # profile.ts, projects.ts, portrait.json
+│   └── public/projects/   # Project images
+│
 ├── backend/               # Flask backend for handling form submissions
 │   ├── app.py             # Main Flask application
 │   ├── .env               # Environment variables (DB config)
 │   ├── requirements.txt   # Python dependencies
 │
-├── frontend/              # Static frontend pages
+├── frontend/              # Original static site (kept for reference)
 │   ├── index.html
 │   ├── about.html
 │   ├── contact.html
@@ -56,14 +63,16 @@ SayanFolio/
 │   ├── scripts/           # JavaScript functionality
 │   └── README.md
 │
+├── TODO.md                # Deferred work (backend deployment, content checks)
+├── SayanFolio.jpg         # Original site screenshot
+├── SayanFoliov1.jpg       # New site screenshot
 ├── .gitignore
-├── README.md              # Project description
-└── LICENSE                # License file (optional)
+└── README.md              # Project description
 ```
 
 ---
 
-## 🌐 Frontend Features
+## 🌐 Original Frontend Features (`frontend/`)
 
 - **Responsive Design** using SCSS with media queries.
 - **Interactive Navigation** and dynamic highlighting.
@@ -130,7 +139,7 @@ SayanFolio/
 
 ## 📩 Contact Form Flow
 
-1. User fills in contact form in `contact.html`.
+1. User fills in the contact form (`web/src/pages/contact.astro`, or `contact.html` in the original site).
 2. Form data is sent via JavaScript to `/api/contact` endpoint.
 3. Flask backend validates and stores the message in the SQL database.
 4. A popup message appears (green for success, red for failure).
@@ -139,7 +148,9 @@ SayanFolio/
 
 ## 🛠 Tech Stack
 
-- **Frontend:** HTML5, SCSS, JavaScript
+- **New frontend (`web/`):** Astro, TypeScript, GSAP + ScrollTrigger, Lenis, Canvas 2D, Web Audio
+- **Hosting:** Vercel (frontend)
+- **Original frontend (`frontend/`):** HTML5, SCSS, JavaScript
 - **Backend:** Python 3, Flask, pyodbc
 - **Database:** Microsoft SQL Server
 - **Others:** dotenv, CORS, FontAwesome
@@ -157,6 +168,7 @@ Feel free to fork, use, and contribute to improve it further.
 
 - [FontAwesome](https://fontawesome.com/)
 - [Google Fonts](https://fonts.google.com/)
+- [Astro](https://astro.build/), [GSAP](https://gsap.com/), [Lenis](https://lenis.darkroom.engineering/)
 - [Flask](https://flask.palletsprojects.com/)
 - [SCSS](https://sass-lang.com/)
 
