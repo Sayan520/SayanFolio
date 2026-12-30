@@ -1,9 +1,9 @@
-// Content carried over unchanged from the original frontend/about.html.
+// Profile content. Positioned as an AI Engineer (agentic systems, Python, Flask, AWS Bedrock, LangChain, LangGraph).
 export const profile = {
   name: 'Sayan Ghosh',
   cv: 'https://drive.google.com/file/d/1-3yFMiqhVGIGXyzUb_UCXPsZheVZR7HQ/view?usp=sharing',
   statement:
-    "I'm Sayan Ghosh from Kolkata. I completed my Master's degree in Computer Science in 2024 from Vidyasagar University. I have more than 2 years of experience as a AI Engineer, backend, and cloud-based solutions.",
+    "I'm Sayan Ghosh from Kolkata. I completed my Master's degree in Computer Science in 2024 from Vidyasagar University. I'm an AI Engineer who builds agentic applications and backend services with Python, Flask, LangChain, LangGraph and AWS Bedrock.",
   stats: [
     { value: 3, suffix: '+', label: 'Projects completed' },
     { value: 1, suffix: '+', label: 'Years of experience' },
@@ -11,24 +11,24 @@ export const profile = {
     { text: '2022', label: "Bachelor's in Computer Science" },
   ] as { value?: number; suffix?: string; text?: string; label: string }[],
   skills: [
-    { name: 'Python', level: 80 },
-    { name: 'SQL', level: 80 },
+    { name: 'Python', level: 85 },
     { name: 'Flask', level: 80 },
-    { name: 'PySpark', level: 60 },
-    { name: 'ADF', level: 65 },
-    { name: 'Power BI', level: 70 },
-    { name: 'IICS', level: 40 },
-    { name: 'Angular 19', level: 60 },
+    { name: 'Backend APIs', level: 80 },
+    { name: 'AWS Bedrock', level: 70 },
+    { name: 'LangChain', level: 75 },
+    { name: 'LangGraph', level: 70 },
+    { name: 'Agentic AI', level: 75 },
+    { name: 'RAG', level: 70 },
   ],
   experience: [
     {
       period: 'Oct 2024 — Present',
-      title: 'Software Developer',
+      title: 'AI Engineer',
       org: 'Aiinhome Technologies Pvt. Ltd.',
       points: [
-        'Working as a Software Developer with expertise in Python, Flask, and SQL.',
-        'Optimizing SQL queries, stored procedures, and functions for performance.',
-        'Developing and maintaining data pipelines using ADF & IICS.',
+        'Building agentic AI applications with Python, LangChain and LangGraph.',
+        'Working with foundation models on AWS Bedrock.',
+        'Designing and shipping Flask backend services and APIs.',
       ],
     },
   ],
