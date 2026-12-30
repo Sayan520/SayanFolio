@@ -89,13 +89,25 @@ SayanFolio/
 - **Environment Variables** via `.env` for database security.
 - **Database Support** SQL Server (via `pyodbc`).
 - **CORS Enabled** for cross-origin frontend-backend communication.
+- **Local only for now:** it uses SQL Server with Windows trusted authentication, so it is not hosted yet (see [TODO.md](TODO.md)).
 - **JSON Response** for success or failure messages.
 
 ---
 
 ## 📦 Setup Instructions
 
-### 🚀 Frontend (Static)
+### 🚀 Frontend (Astro, recommended)
+
+```bash
+cd web
+npm install
+npm run dev        # http://localhost:4321
+npm run build      # static output in web/dist
+```
+
+Optional: copy `web/.env.example` to `web/.env` and set `PUBLIC_API_URL` to your backend URL for the contact form.
+
+### 🗂 Frontend (original static site)
 
 1. Navigate to the frontend folder:
    ```bash
