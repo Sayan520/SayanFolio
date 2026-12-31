@@ -5,8 +5,14 @@ import ProjectRows from '../components/ProjectRows.astro';
 import HoverPreview from '../components/HoverPreview.astro';
 import { projects } from '../data/projects';
 import { profile } from '../data/profile';
+import { icons } from '../data/icons';
 
-const stack = profile.skills.map((s) => s.name).join(' :: ') + ' :: ';
+const skills = profile.skills;
+// two rows, the second runs the other way and in reverse order
+const rows = [
+  { dir: 'left', items: skills },
+  { dir: 'right', items: [...skills].reverse() },
+];
 ---
 <Base>
   <div id="loader" aria-hidden="true">
@@ -48,9 +54,24 @@ const stack = profile.skills.map((s) => s.name).join(' :: ') + ' :: ';
   </section>
 
   <section class="marquee" aria-label="Tools and technologies">
-    <div class="track" id="track">
-      <span>{stack}{stack}</span>
-      <span aria-hidden="true">{stack}{stack}</span>
+    <ul class="sr-only">{skills.map((s) => <li>{s.name}</li>)}</ul>
+    <div class="chips" aria-hidden="true">
+      {rows.map((r) => (
+        <div class="chip-row" data-dir={r.dir}>
+          <div class="chip-track">
+            {[0, 1].map(() => (
+              <div class="set">
+                {[...r.items, ...r.items].map((s, n) => (
+                  <span class={n >= r.items.length ? 'chip dup' : 'chip'}>
+                    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" set:html={icons[s.icon]} />
+                    {s.name}
+                  </span>
+                ))}
+              </div>
+            ))}
+          </div>
+        </div>
+      ))}
     </div>
   </section>
 
@@ -91,9 +112,28 @@ const stack = profile.skills.map((s) => s.name).join(' :: ') + ' :: ';
   :global(html.js) .hero [data-scramble] { visibility: hidden; }
   :global(html.js) .hero-fade { visibility: hidden; }
 
-  .marquee { overflow: hidden; padding: 70px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); -webkit-mask-image: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent); mask-image: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent); }
-  .track { display: flex; width: max-content; will-change: transform; }
-  .track span { white-space: pre; font-size: clamp(56px, 9vw, 150px); line-height: 1; letter-spacing: -.02em; font-style: italic; }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .marquee { overflow: hidden; padding: 56px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); -webkit-mask-image: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent); mask-image: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent); }
+  .chips { display: grid; gap: 16px; }
+  .chip-row { overflow: hidden; }
+  .chip-track { display: flex; width: max-content; will-change: transform; }
+  .set { display: flex; gap: 16px; padding-right: 16px; }
+  .chip {
+    display: inline-flex; align-items: center; gap: 12px; white-space: nowrap;
+    height: 56px; padding: 0 26px 0 18px; border: 1px solid var(--line); border-radius: 999px;
+    font-family: var(--mono); font-size: 13px; letter-spacing: .06em; text-transform: uppercase;
+    transition: background-color .25s, color .25s, border-color .25s;
+  }
+  .chip svg { flex: none; }
+  @media (hover: hover) {
+    .chip:hover { background: var(--fg); color: var(--bg); border-color: var(--fg); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .chip-track { width: auto; flex-wrap: wrap; justify-content: center; padding: 0 var(--gutter); }
+    .set { flex-wrap: wrap; justify-content: center; }
+    .set:nth-child(2), .dup { display: none; }
+    .chip-row[data-dir='right'] { display: none; }
+  }
   .teaser { padding-top: 110px; padding-bottom: 90px; }
   .all { margin-top: 28px; }
   .all a { border-bottom: 1px solid transparent; transition: border-color .2s; }

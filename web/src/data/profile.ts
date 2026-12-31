@@ -11,14 +11,14 @@ export const profile = {
     { text: '2022', label: "Bachelor's in Computer Science" },
   ] as { value?: number; suffix?: string; text?: string; label: string }[],
   skills: [
-    { name: 'Python', level: 85 },
-    { name: 'Flask', level: 80 },
-    { name: 'Backend APIs', level: 80 },
-    { name: 'AWS Bedrock', level: 70 },
-    { name: 'LangChain', level: 75 },
-    { name: 'LangGraph', level: 70 },
-    { name: 'Agentic AI', level: 75 },
-    { name: 'RAG', level: 70 },
+    { name: 'Python', level: 85, icon: 'terminal' },
+    { name: 'Flask', level: 80, icon: 'flask' },
+    { name: 'Backend APIs', level: 80, icon: 'server' },
+    { name: 'AWS Bedrock', level: 70, icon: 'cloud' },
+    { name: 'LangChain', level: 75, icon: 'link' },
+    { name: 'LangGraph', level: 70, icon: 'graph' },
+    { name: 'Agentic AI', level: 75, icon: 'spark' },
+    { name: 'RAG', level: 70, icon: 'search' },
   ],
   experience: [
     {

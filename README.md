@@ -17,7 +17,9 @@ The portfolio has been redesigned in [`web/`](web/) with an editorial, ASCII-dri
 
 **Stack:** [Astro](https://astro.build) · [GSAP](https://gsap.com) (+ ScrollTrigger) · [Lenis](https://lenis.darkroom.engineering) smooth scroll · TypeScript · Canvas 2D · Web Audio
 
-**Pages:** Home (ASCII portrait hero, tools marquee, selected work) · About · Work (+ a case page per project) · Lab — *Curious Machines* (Snakes & Ladders) · Contact
+**Pages:** Home (ASCII portrait hero, skill-chip marquee, selected work) · About · Work (+ a case page per project) · Lab — *Curious Machines* (Snakes & Ladders) · Contact
+
+**Skill chips:** the home page has a two-row marquee of skill chips (icon + label). The rows run in opposite directions, speed up and reverse with your scroll speed, and pause when you hover a row. Skills and their icons come from `web/src/data/profile.ts` and `web/src/data/icons.ts`; with reduced motion the chips are shown as a static, wrapped list.
 
 **Highlights:** boot loader and text-scramble headlines, a canvas ASCII portrait that reacts to the cursor, an ASCII fill page transition, pixel-dissolve project previews, light/dark theme, optional UI sound (off by default), and `prefers-reduced-motion` support.
 

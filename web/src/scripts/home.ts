@@ -51,17 +51,36 @@ function boot() {
 
 /** Endless tools ticker; scrolling speeds it up (and reverses it when scrolling up). */
 function marquee() {
-  const track = document.getElementById('track');
-  if (!track || reduced) return;
-  const tween = gsap.to(track, { xPercent: -50, ease: 'none', duration: 40, repeat: -1 });
+  const rows = [...document.querySelectorAll<HTMLElement>('.chip-row')];
+  if (!rows.length || reduced) return;
+  const items = rows.map((row) => {
+    const track = row.querySelector('.chip-track')!;
+    const left = row.dataset.dir !== 'right';
+    // one loop = half the track (two identical sets); the second row runs the other way
+    const tween = left
+      ? gsap.to(track, { xPercent: -50, ease: 'none', duration: 45, repeat: -1 })
+      : gsap.fromTo(track, { xPercent: -50 }, { xPercent: 0, ease: 'none', duration: 45, repeat: -1 });
+    const state = { tween, hover: false };
+    // pause the row you are pointing at
+    row.addEventListener('mouseenter', () => {
+      state.hover = true;
+      gsap.to(tween, { timeScale: 0, duration: 0.4, overwrite: true });
+    });
+    row.addEventListener('mouseleave', () => {
+      state.hover = false;
+      gsap.to(tween, { timeScale: 1, duration: 0.6, overwrite: true });
+    });
+    return state;
+  });
   let settle = 0;
   ScrollTrigger.create({
     onUpdate: (self) => {
       const v = self.getVelocity();
       const dir = v < 0 ? -1 : 1;
-      gsap.to(tween, { timeScale: dir * (1 + Math.min(Math.abs(v) / 350, 8)), duration: 0.2, overwrite: true });
+      const live = items.filter((i) => !i.hover);
+      live.forEach((i) => gsap.to(i.tween, { timeScale: dir * (1 + Math.min(Math.abs(v) / 350, 8)), duration: 0.2, overwrite: true }));
       clearTimeout(settle);
-      settle = window.setTimeout(() => gsap.to(tween, { timeScale: 1, duration: 1.2, overwrite: true }), 120);
+      settle = window.setTimeout(() => live.forEach((i) => !i.hover && gsap.to(i.tween, { timeScale: 1, duration: 1.2, overwrite: true })), 120);
     },
   });
 }
