@@ -6,7 +6,7 @@ export const profile = {
     "I'm Sayan Ghosh from Kolkata. I completed my Master's degree in Computer Science in 2024 from Vidyasagar University. I'm an AI Engineer who builds agentic applications and backend services with Python, Flask, LangChain, LangGraph and AWS Bedrock.",
   stats: [
     { value: 3, suffix: '+', label: 'Projects completed' },
-    { value: 1, suffix: '+', label: 'Years of experience' },
+    { value: 2, suffix: '+', label: 'Years of experience' },
     { text: '2024', label: "Master's in Computer Science" },
     { text: '2022', label: "Bachelor's in Computer Science" },
   ] as { value?: number; suffix?: string; text?: string; label: string }[],
@@ -22,13 +22,21 @@ export const profile = {
   ],
   experience: [
     {
-      period: 'Oct 2024 — Present',
+      period: 'Sep 2026 — Present',
       title: 'AI Engineer',
+      org: 'INT. Global',
+      points: [
+        'Building agentic AI solutions on AWS using Bedrock AgentCore, Lambda, API Gateway, DynamoDB, Secrets Manager, CloudWatch and VPC.',
+        'Developing with LangGraph, LangChain, Python, FastAPI and Uvicorn.',
+        'Working with RDS and Redshift on a CDP platform.',
+      ],
+    },
+    {
+      period: 'Sep 2024 — Sep 2026',
+      title: 'Software Developer',
       org: 'Aiinhome Technologies Pvt. Ltd.',
       points: [
-        'Building agentic AI applications with Python, LangChain and LangGraph.',
-        'Working with foundation models on AWS Bedrock.',
-        'Designing and shipping Flask backend services and APIs.',
+        'Worked as a Software Developer building Python and Flask backend services.',
       ],
     },
   ],
