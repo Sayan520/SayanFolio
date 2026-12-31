@@ -36,7 +36,9 @@ export const profile = {
       title: 'Software Developer',
       org: 'Aiinhome Technologies Pvt. Ltd.',
       points: [
-        'Worked as a Software Developer building Python and Flask backend services.',
+        'Working as a Software Developer with expertise in Python, Flask, and SQL.',
+        'Optimizing SQL queries, stored procedures, and functions for performance.',
+        'Developing and maintaining data pipelines using ADF & IICS.',
       ],
     },
   ],
